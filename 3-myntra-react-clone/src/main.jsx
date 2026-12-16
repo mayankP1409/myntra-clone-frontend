@@ -1,0 +1,36 @@
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import "./index.css";
+import "bootstrap/dist/css/bootstrap.min.css";
+import App from "./routes/App.jsx";
+import { RouterProvider, createBrowserRouter } from "react-router-dom";
+import Bag from "./routes/Bag.jsx";
+import Home from "./routes/Home.jsx";
+import { Provider } from "react-redux"
+import myntraStore from "./store/index.js";
+import ProductDetails from "./components/ProductDetails.jsx"
+import Wishlist from "./routes/wishlist.jsx";
+
+
+const router = createBrowserRouter([
+  {
+    path: "/",
+    element: <App />,
+    children: [
+      { path: "/", element: <Home /> /*, loader: postLoader */ },
+      { path: "/category/:category", element: <Home /> },
+      { path: "/product/:id" , element: <ProductDetails />},
+      { path: "/search", element: <Home /> },
+      { path: "/wishlist", element: <Wishlist /> },
+      { path: "/bag", element: <Bag />/*, action: createPostAction */},
+    ],
+  },
+]);
+
+createRoot(document.getElementById("root")).render(
+  <StrictMode>
+    <Provider store={myntraStore}>
+    <RouterProvider router={router} />
+    </Provider>
+  </StrictMode>,
+);
